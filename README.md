@@ -36,3 +36,26 @@ python main.py
 ```
 
 `main.py` crea un generador, una carga y una línea de transmisión, los incorpora a `SistemaPotencia` y realiza una prueba simple de encapsulamiento.
+
+## Hito 3 - NumPy y flujo de red
+
+En este hito se incorporaron nuevas funcionalidades para el análisis
+matricial del sistema eléctrico:
+
+- Construcción vectorizada de la matriz de admitancia nodal Ybus mediante NumPy.
+- Resolución del sistema YV = I utilizando numpy.linalg.solve.
+- Cálculo del perfil de voltajes de las barras.
+- Generación y exportación de gráficos mediante Matplotlib.
+- Validaciones para detectar errores durante la resolución del sistema.
+
+### Aporte adicional del grupo
+
+Como valor agregado al proyecto se implementó un diagnóstico automático
+del perfil de voltajes, utilizando un rango de operación configurable.
+
+También se incorporó un análisis simplificado de contingencias, que permite
+retirar temporalmente una línea de transmisión, recalcular la matriz Ybus
+y comparar el perfil de voltajes obtenido con el caso normal.
+
+El simulador permite identificar automáticamente barras fuera del rango
+establecido y visualizar gráficamente la comparación entre ambos escenarios.
